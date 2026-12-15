@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Ecom Deep Dive: Search | Landmark Group</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" type="text/css" href="summary.css">
+  </head>
+  <body class="summary-page">
+    <div class="container summary">
+      <a class="back-link" href="index.html">&larr; Back to home</a>
+
+      <header class="summary-header">
+        <p class="eyebrow">Meeting summary</p>
+        <h1>Ecom Deep Dive: Search</h1>
+        <p class="lead">Richard (Senior Leadership) and Shantini (Search Product Lead, Landmark Group) reviewed search and discovery across Centerpoint, Home Centre, Max and Splash, all powered by Bloomreach.</p>
+      </header>
+
+      <section class="card-panel">
+        <h2>Executive summary</h2>
+        <p>Shantini is leading the transition from Bloomreach's legacy "Classic" algorithm to ABR (Advanced Base Ranking). Search shows healthy direct add-to-cart (ATC) rates from product tiles (about 32%&ndash;44%), but search is only 5%&ndash;15% of sessions. Category and browse ranking covers 85%&ndash;90% of sessions and is the largest revenue lever.</p>
+        <p>The discussion centred on moving from weekly manual merchandising tweaks to a stable, data-driven optimisation strategy, raising statistical standards for A/B tests, and treating search and browse defects systematically.</p>
+        <div class="row stats">
+          <div class="col-6 col-md-3"><div class="stat"><span>5&ndash;15%</span>Search share of sessions</div></div>
+          <div class="col-6 col-md-3"><div class="stat"><span>85&ndash;90%</span>Browse / category sessions</div></div>
+          <div class="col-6 col-md-3"><div class="stat"><span>~2%</span>Overall grid CTR</div></div>
+          <div class="col-6 col-md-3"><div class="stat"><span>~14</span>Products before first click (Home Centre)</div></div>
+        </div>
+      </section>
+
+      <h2 class="section-title">Key discussion themes and findings</h2>
+
+      <section class="card-panel">
+        <h3>1. Search vs. browse/category traffic</h3>
+        <ul>
+          <li><strong>Low search share:</strong> only 5%&ndash;15% of sessions start with or use the search bar (6.4%&ndash;9.3% in Centerpoint; 10%&ndash;14% overall). In Max, search dropped significantly after the search bar was removed from the homepage during a redesign.</li>
+          <li><strong>Category ranking is the bigger lever:</strong> 85%&ndash;90% of traffic browses via banners, department menus and deep links, so category ranking has far higher business impact than text search alone.</li>
+        </ul>
+      </section>
+
+      <section class="card-panel">
+        <h3>2. Customer experience and ranking diagnostics</h3>
+        <ul>
+          <li><strong>High first-click position in Home Centre:</strong> customers scroll through about 14 products (3&ndash;4 viewport scrolls) before their first click, for example when searching "sofa bed". Richard suggested a target of 3 or fewer.</li>
+          <li><strong>Low grid CTR:</strong> overall grid CTR is about 2%. Users scroll past 50&ndash;100 items without engaging, pointing to weak top-of-grid relevance or weak tile information (for example no ratings or clear delivery promises).</li>
+        </ul>
+      </section>
+
+      <section class="card-panel">
+        <h3>3. Flawed ranking strategy and frequent merchandising tweaks</h3>
+        <ul>
+          <li>Centerpoint manually adjusts complex category weighting every week (for example 60% offline/online unit velocity, 20% margin, plus conversion rate).</li>
+          <li>Richard cautioned against constantly changing formulas: it prevents algorithmic learning, removes baseline comparability, and confuses business goals with execution tactics.</li>
+        </ul>
+      </section>
+
+      <section class="card-panel">
+        <h3>4. Personalisation reality check</h3>
+        <ul>
+          <li>About 80% of Landmark shoppers are low-frequency or one-off buyers, so personalisation data is too sparse for reliable signals.</li>
+          <li>Evaluating personalisation across the whole user base will make tests falsely appear to fail.</li>
+        </ul>
+      </section>
+
+      <section class="card-panel">
+        <h3>5. Arabic search and catalogue processing</h3>
+        <ul>
+          <li>Landmark uses a native Arabic attribute index in Bloomreach with Google Vertex AI (handling Khaliji and Egyptian dialects) instead of a translate-on-the-fly approach, giving strong search results.</li>
+        </ul>
+      </section>
+
+      <h2 class="section-title">Key action points</h2>
+
+      <section class="card-panel">
+        <h3>1. Alignment on business objectives and ranking rules</h3>
+        <ul>
+          <li><strong>Define a single, consistent optimisation goal per brand:</strong> agree with brand leadership on what to optimise (for example revenue or units within margin guardrails) and stick to it rather than altering weights week to week.</li>
+          <li><strong>Automate decay curves and restock logic:</strong> replace manual tweaks with automated rules for seasonality decay, recency weighting (for example an 8-week lookback decay), new product boosts, and re-ranking when products return to stock.</li>
+          <li><strong>Align on a "theory of shopping":</strong> work with brand teams (fashion vs. home) on whether intent is targeted "spearfishing" or browse/discovery, and avoid visual debates (top-selling brown sofas vs. multi-colour merchandising).</li>
+        </ul>
+      </section>
+
+      <section class="card-panel">
+        <h3>2. Tracking, metrics and defect measurement</h3>
+        <ul>
+          <li><strong>Expand tracking to category listing pages:</strong> apply the same diagnostics used for search (ATC share, CTR, first-click position) to category grids.</li>
+          <li><strong>Track core defects:</strong>
+            <ul>
+              <li>Zero-result queries: monitor and actively minimise.</li>
+              <li>Irrelevant results: audit (human or agentic AI) the top 200 queries, evaluating the first 16 and 64 results.</li>
+              <li>Delivery speed and promo bias: measure average delivery speed and discount/strikethrough density in the first 16 positions, so the grid does not signal slow delivery or brand erosion.</li>
+            </ul>
+          </li>
+          <li><strong>Separate language and country performance:</strong> track English and Arabic search metrics as distinct KPIs in each country.</li>
+          <li><strong>Quantify auto-suggest impact:</strong> measure conversion and outcome events when customers adopt query auto-suggestions vs. typing manual queries.</li>
+        </ul>
+      </section>
+
+      <section class="card-panel">
+        <h3>3. Personalisation and audience segmentation</h3>
+        <ul>
+          <li><strong>Isolate personalisation to high-frequency customers:</strong> run and evaluate experiments only on logged-in, high-signal cohorts (for example Platinum loyalty members or customers visiting at least weekly or monthly).</li>
+          <li><strong>Consult Bloomreach on fashion browsing archetypes:</strong> engage Bloomreach and use Clarity AI to understand browse vs. direct-intent segments in fashion.</li>
+        </ul>
+      </section>
+
+      <section class="card-panel">
+        <h3>4. Experimentation and testing standards</h3>
+        <ul>
+          <li><strong>Require 90%&ndash;95% statistical confidence:</strong> do not roll out changes based on minor, inconclusive shifts (for example +0.2% CR or +2.4% AOV). Use holdouts and confidence intervals to avoid cyclical "rabbit hole" optimisations.</li>
+          <li><strong>Enforce data hygiene with stakeholders:</strong> work with analytics leadership (Derrick / Itti) to stop business teams anchoring on noisy, statistically insignificant weekly test figures.</li>
+        </ul>
+      </section>
+
+      <section class="card-panel">
+        <h3>5. Discovery technology and feature pilots</h3>
+        <ul>
+          <li><strong>Pilot Miros (conversational / session-based re-ranking):</strong> resume the conversation with Max to test Miros's real-time visual browsing and intent re-ranking.</li>
+          <li><strong>Favour automatic relevance over behaviour change:</strong> do not try to force customers to use filters or facets; prioritise showing the right items in the top slots automatically.</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
