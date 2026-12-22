@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Backlog · Q2–Q3</title>
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --ink: #1c2033;
+    --muted: #6b7189;
+    --line: #e4e7f0;
+    --accent: #4f46e5;
+    --accent-soft: #eef0ff;
+    --q2: #0ea5e9;
+    --q3: #8b5cf6;
+    --wip: #f59e0b;
+    --planned: #94a3b8;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(20,24,50,.05), 0 6px 20px rgba(20,24,50,.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+    color: #fff; padding: 32px 20px 72px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .hero h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -.02em; }
+  .hero p { margin: 0; opacity: .85; }
+  .hero .eyebrow { text-transform: uppercase; font-size: 12px; letter-spacing: .12em; opacity: .75; margin-bottom: 6px; }
+  main.wrap { margin-top: -48px; padding: 0 20px 60px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+  .kpi .n { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+  .kpi .l { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+
+  .panel { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .tabs { display: flex; gap: 6px; padding: 12px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+  .tab {
+    border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer;
+    padding: 8px 14px; border-radius: 999px; font: inherit; font-weight: 600; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .tab:hover { background: var(--bg); color: var(--ink); }
+  .tab.active { background: var(--accent); color: #fff; }
+  .tab .count { font-size: 11px; background: rgba(120,120,150,.18); padding: 1px 7px; border-radius: 999px; }
+  .tab.active .count { background: rgba(255,255,255,.25); }
+  .tab.disabled { opacity: .45; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .toolbar input[type=search] {
+    flex: 1 1 220px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: var(--bg);
+  }
+  .toolbar input:focus { outline: 2px solid var(--accent); background: #fff; }
+  .seg { display: inline-flex; background: var(--bg); border-radius: 10px; padding: 3px; }
+  .seg button {
+    border: 0; background: transparent; padding: 6px 12px; border-radius: 8px; cursor: pointer; font: inherit; color: var(--muted); font-weight: 600;
+  }
+  .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+  .view-head { padding: 18px 20px 0; }
+  .view-head h2 { margin: 0; font-size: 18px; }
+  .view-head p { margin: 2px 0 0; color: var(--muted); }
+
+  .content { padding: 16px 20px 22px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tr.row:hover { background: #fafbff; }
+  .title { font-weight: 600; }
+  .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  td.num { color: var(--muted); width: 44px; }
+
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .pill.q2 { background: #e0f2fe; color: #0369a1; }
+  .pill.q3 { background: #ede9fe; color: #6d28d9; }
+  .pill.qx { background: #f1f5f9; color: #475569; }
+  .pill.wip { background: #fef3c7; color: #92400e; }
+  .pill.planned { background: #f1f5f9; color: #475569; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+  .chip.off { background: #f1f5f9; color: #b6bccd; font-weight: 500; }
+
+  .matrix td.m, .matrix th.m { text-align: center; width: 62px; padding-left: 4px; padding-right: 4px; }
+  .dot { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; }
+  .dash { color: #cbd0de; }
+
+  .lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .lane { background: var(--bg); border-radius: 12px; padding: 12px; }
+  .lane h3 { margin: 2px 4px 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; display: flex; justify-content: space-between; align-items: center; }
+  .lane h3 .bar { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+  .card { background: #fff; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(20,24,50,.06); border-left: 4px solid var(--planned); }
+  .card.wip { border-left-color: var(--wip); }
+  .card .t { font-weight: 600; margin-bottom: 6px; }
+  .card .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .note { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 18px; }
+
+  @media (max-width: 760px) {
+    .hide-sm { display: none; }
+    .hero h1 { font-size: 22px; }
+  }
+  @media print {
+    body { background: #fff; }
+    header.hero { background: #312e81 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tabs, .toolbar { display: none; }
+    .panel, .kpi { box-shadow: none; border: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Ecom · Q2–Q3 Backlog</div>
+    <h1>Search Domain Roadmap</h1>
+    <p>Consolidated view and per-concept views of Search initiatives.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis"></section>
+
+  <section class="panel">
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search initiatives, notes, requesters…" aria-label="Search initiatives">
+      <div class="seg" id="qFilter" aria-label="Quarter filter">
+        <button data-q="all" class="on">All</button>
+        <button data-q="Q2">Q2</button>
+        <button data-q="Q3">Q3</button>
+      </div>
+      <div class="seg" id="viewMode" aria-label="Layout">
+        <button data-m="table" class="on">Table</button>
+        <button data-m="board">Board</button>
+      </div>
+    </div>
+    <div class="view-head" id="viewHead"></div>
+    <div class="content" id="content"></div>
+  </section>
+
+  <footer>Source: Ecom Q2–Q3 Consolidated Backlog (Squad = Search). Concepts: BS Babyshop · CP Centrepoint · MX Max · SP Splash · HC Home Centre · HB Home Box · Emax.</footer>
+</main>
+
+<script>
+const CONCEPTS = [
+  { key: "Consolidated", label: "Consolidated", full: "All concepts" },
+  { key: "Babyshop",    label: "Babyshop",    short: "BS", full: "Babyshop" },
+  { key: "Centrepoint", label: "Centrepoint", short: "CP", full: "Centrepoint" },
+  { key: "Max",         label: "Max",         short: "MX", full: "Max" },
+  { key: "Splash",      label: "Splash",      short: "SP", full: "Splash" },
+  { key: "HC",          label: "Home Centre", short: "HC", full: "Home Centre" },
+  { key: "HB",          label: "Home Box",    short: "HB", full: "Home Box" },
+  { key: "Emax",        label: "Emax",        short: "EM", full: "Emax" },
+];
+const BRANDS = CONCEPTS.slice(1);
+
+const ITEMS = [
+  { id: 67, title: "Thematic Filters", quarter: "Q2", notes: "WIP", askBy: "CP", concepts: ["Centrepoint"] },
+  { id: 68, title: "Media in Grid (enhanced support for HTML and Text Assets)", quarter: "Q2", notes: "Image rollout for Home, Emax", askBy: "CP, SP, MAX, HC", concepts: ["Babyshop","Centrepoint","Max","Splash","HC","HB"] },
+  { id: 69, title: "Conversational Shopping", quarter: "Q3", notes: "CP is negotiating pricing, Shanthi discovering clarity Ai", askBy: "CP", concepts: ["Centrepoint"] },
+  { id: 70, title: "BR Personalization initiatives (Limitless Lift)", quarter: "Q3", notes: "WIP for CP", askBy: "CP", concepts: ["Babyshop","Centrepoint","Max","Splash","HC"] },
+  { id: 71, title: "Search Panel Rails Revamp through BR Rails (search overlay)", quarter: "Q3", notes: "", askBy: "NA", concepts: ["Babyshop","Centrepoint","Max","Splash","HC","HB"] },
+  { id: 72, title: "Complete the collection using storyline attributes (theme based)", quarter: "Q3", notes: "", askBy: "MX", concepts: ["Max"] },
+  { id: 73, title: "Search UI in line with Branding changes", quarter: "Q3", notes: "", askBy: "SP", concepts: ["Splash"] },
+  { id: 74, title: "Shoppable video in grid (feasibility check with BR ongoing)", quarter: "Q3", notes: "WIP, Media Grid video", askBy: "ALL", concepts: ["Max"] },
+  { id: 75, title: "Reco Rails Improvement (across other touchpoints like PDP, cart page etc where applicable)", quarter: "Q3", notes: "Discovery PO/BR", askBy: "All", concepts: ["Centrepoint"] },
+];
+ITEMS.forEach(i => i.status = /wip/i.test(i.notes) ? "In progress" : "Planned");
+
+const state = { concept: "Consolidated", quarter: "all", mode: "table", q: "" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const qClass = q => q === "Q2" ? "q2" : q === "Q3" ? "q3" : "qx";
+const shortOf = key => BRANDS.find(b => b.key === key).short;
+
+function itemsFor(conceptKey) {
+  return ITEMS.filter(i => conceptKey === "Consolidated" || i.concepts.includes(conceptKey));
+}
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return itemsFor(state.concept).filter(i =>
+    (state.quarter === "all" || i.quarter === state.quarter) &&
+    (!q || [i.title, i.notes, i.askBy, i.status, ...i.concepts].join(" ").toLowerCase().includes(q))
+  );
+}
+
+function renderKpis() {
+  const all = ITEMS;
+  const cards = [
+    [all.length, "Search initiatives"],
+    [all.filter(i => i.quarter === "Q2").length, "Planned for Q2"],
+    [all.filter(i => i.quarter === "Q3").length, "Planned for Q3"],
+    [all.filter(i => i.status === "In progress").length, "In progress"],
+    [all.filter(i => i.concepts.length > 1).length, "Multi-concept rollouts"],
+  ];
+  $("#kpis").innerHTML = cards.map(([n, l]) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+}
+
+function renderTabs() {
+  $("#tabs").innerHTML = CONCEPTS.map(c => {
+    const n = itemsFor(c.key).length;
+    return `<button class="tab ${c.key === state.concept ? "active" : ""} ${n === 0 ? "disabled" : ""}" role="tab" data-c="${c.key}">${esc(c.label)}<span class="count">${n}</span></button>`;
+  }).join("");
+}
+
+function conceptChips(i) {
+  return `<div class="chips">${i.concepts.map(c => `<span class="chip">${shortOf(c)}</span>`).join("")}</div>`;
+}
+const statusPill = i => `<span class="pill ${i.status === "In progress" ? "wip" : "planned"}">${i.status}</span>`;
+
+function tableView(rows) {
+  if (state.concept === "Consolidated") {
+    return `<div style="overflow-x:auto"><table class="matrix">
+      <thead><tr><th>#</th><th>Initiative</th><th>Qtr</th><th>Status</th><th>Ask by</th>
+      ${BRANDS.map(b => `<th class="m" title="${b.full}">${b.short}</th>`).join("")}
+      </tr></thead><tbody>
+      ${rows.map(i => `<tr class="row">
+        <td class="num">${i.id}</td>
+        <td><div class="title">${esc(i.title)}</div>${i.notes ? `<div class="sub">${esc(i.notes)}</div>` : ""}</td>
+        <td><span class="pill ${qClass(i.quarter)}">${i.quarter}</span></td>
+        <td>${statusPill(i)}</td>
+        <td>${esc(i.askBy)}</td>
+        ${BRANDS.map(b => `<td class="m">${i.concepts.includes(b.key) ? '<span class="dot">&#10003;</span>' : '<span class="dash">&ndash;</span>'}</td>`).join("")}
+      </tr>`).join("")}
+      </tbody></table></div>`;
+  }
+  return `<div style="overflow-x:auto"><table>
+    <thead><tr><th>#</th><th>Initiative</th><th>Qtr</th><th>Status</th><th>Ask by</th><th class="hide-sm">Also rolling out to</th></tr></thead><tbody>
+    ${rows.map(i => {
+      const others = i.concepts.filter(c => c !== state.concept);
+      return `<tr class="row">
+        <td class="num">${i.id}</td>
+        <td><div class="title">${esc(i.title)}</div>${i.notes ? `<div class="sub">${esc(i.notes)}</div>` : ""}</td>
+        <td><span class="pill ${qClass(i.quarter)}">${i.quarter}</span></td>
+        <td>${statusPill(i)}</td>
+        <td>${esc(i.askBy)}</td>
+        <td class="hide-sm">${others.length ? `<div class="chips">${others.map(c => `<span class="chip">${shortOf(c)}</span>`).join("")}</div>` : '<span class="dash">Only this concept</span>'}</td>
+      </tr>`;
+    }).join("")}
+    </tbody></table></div>`;
+}
+
+function boardView(rows) {
+  const lanes = [["Q2", "var(--q2)"], ["Q3", "var(--q3)"]];
+  return `<div class="lanes">${lanes.map(([q, color]) => {
+    const list = rows.filter(i => i.quarter === q);
+    return `<div class="lane"><h3><span><span class="bar" style="background:${color}"></span>${q}</span><span class="pill qx">${list.length}</span></h3>
+      ${list.length ? list.map(i => `<div class="card ${i.status === "In progress" ? "wip" : ""}">
+        <div class="t">${esc(i.title)}</div>
+        ${i.notes ? `<div class="note">${esc(i.notes)}</div>` : ""}
+        <div class="meta">${statusPill(i)}${conceptChips(i)}<span class="sub">Ask: ${esc(i.askBy)}</span></div>
+      </div>`).join("") : '<div class="empty">Nothing here</div>'}
+    </div>`;
+  }).join("")}</div>`;
+}
+
+function render() {
+  renderTabs();
+  const c = CONCEPTS.find(x => x.key === state.concept);
+  const rows = filtered();
+  const total = itemsFor(state.concept).length;
+  $("#viewHead").innerHTML = `<h2>${esc(c.full)}${c.short ? ` <span class="chip">${c.short}</span>` : ""}</h2>
+    <p>${rows.length} of ${total} initiative${total === 1 ? "" : "s"} shown${state.concept === "Consolidated" ? " &middot; tick marks show which concepts each initiative is rolling out to" : ""}</p>`;
+  $("#content").innerHTML = rows.length ? (state.mode === "table" ? tableView(rows) : boardView(rows))
+    : `<div class="empty">${total === 0 ? "No Search initiatives are currently planned for this concept." : "No initiatives match your filters."}</div>`;
+}
+
+$("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) { state.concept = b.dataset.c; render(); } });
+$("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
+function seg(id, key, attr) {
+  $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    state[key] = b.dataset[attr];
+    $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    render();
+  });
+}
+seg("#qFilter", "quarter", "q");
+seg("#viewMode", "mode", "m");
+
+renderKpis();
+render();
+</script>
+</body>
+</html>
